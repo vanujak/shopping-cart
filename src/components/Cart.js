@@ -13,20 +13,28 @@ function Cart({
   return (
     <>
       <div
-        className="fixed inset-0 bg-black/50"
+        className="fixed inset-0 z-40 bg-black/50"
         onClick={() => setShowCart(false)}
       ></div>
 
-      <div className="fixed top-0 right-0 h-full w-96 bg-white shadow-xl z-50 flex flex-col">
-        <div className="flex justify-between p-5 border-b">
-          <h2 className="text-2xl font-bold">Shopping Cart</h2>
+      <aside className="fixed inset-y-0 right-0 z-50 flex h-full w-full max-w-md flex-col bg-white shadow-xl sm:w-[28rem]">
+        <div className="flex items-center justify-between border-b p-4 sm:p-5">
+          <h2 className="text-xl font-bold sm:text-2xl">Shopping Cart</h2>
 
-          <button onClick={() => setShowCart(false)}>✕</button>
+          <button
+            aria-label="Close shopping cart"
+            onClick={() => setShowCart(false)}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-xl hover:bg-gray-100 active:scale-95"
+          >
+            ✕
+          </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        <div className="flex-1 space-y-3 overflow-y-auto p-3 sm:space-y-4 sm:p-4">
           {cart.length === 0 ? (
-            <p>Your cart is empty.</p>
+            <p className="py-6 text-center text-gray-500">
+              Your cart is empty.
+            </p>
           ) : (
             cart.map((item) => (
               <CartItem
@@ -39,20 +47,20 @@ function Cart({
             ))
           )}
         </div>
-        <div className="border-t p-5">
-          <div className="flex justify-between text-xl font-bold mb-4">
+        <div className="border-t p-4 sm:p-5">
+          <div className="mb-4 flex justify-between text-lg font-bold sm:text-xl">
             <span>Total</span>
             <span>Rs. {total}</span>
           </div>
 
           <button
             onClick={clearCart}
-            className="w-full bg-red-500 text-white py-3 rounded-lg hover:bg-red-600 transition duration-300 font-semibold"
+            className="min-h-12 w-full rounded-lg bg-red-500 py-3 font-semibold text-white transition duration-300 hover:bg-red-600"
           >
             Clear Cart
           </button>
         </div>
-      </div>
+      </aside>
     </>
   );
 }
