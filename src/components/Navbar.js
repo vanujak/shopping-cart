@@ -2,7 +2,7 @@ function Navbar({ setShowCart, cartCount }) {
   return (
     <nav className="fixed top-0 left-0 w-full bg-orange-500 shadow-lg z-50">
       <div className="max-w-7xl mx-auto flex justify-between items-center p-4">
-        <h1 className="text-3xl font-bold text-white">🍽️ Tasty Bites</h1>
+        <h1 className="text-3xl font-bold text-white">🍽️ Food App</h1>
 
         <button
           onClick={() => setShowCart(true)}
