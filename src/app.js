@@ -58,7 +58,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-gray-100 pt-20">
       <Navbar setShowCart={setShowCart} cartCount={cart.length} />
 
       <div className="max-w-7xl mx-auto px-6 py-8">

@@ -4,7 +4,14 @@ function CartItem({ item, increaseQuantity, decreaseQuantity, removeItem }) {
       <img
         src={item.image}
         alt={item.name}
-        className="w-20 h-20 object-cover rounded-lg"
+        width={80}
+        height={80}
+        loading="eager"
+        decoding="async"
+        className="w-20 h-20 object-cover rounded-lg bg-gray-100"
+        onError={(e) => {
+          e.currentTarget.src = "/fallback-food.png";
+        }}
       />
 
       <div className="flex-1">
